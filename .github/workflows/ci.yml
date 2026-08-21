@@ -45,8 +45,10 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
           cache: maven
+          cache-dependency-path: aiworkspace/pom.xml
 
       - name: Build and test
+        working-directory: aiworkspace
         run: ./mvnw clean verify
         env:
           SPRING_PROFILES_ACTIVE: test
