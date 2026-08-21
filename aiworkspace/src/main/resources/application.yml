@@ -1,10 +1,16 @@
 spring:
-  application:
-    name: aiworkspace
-
+  datasource:
+    url: jdbc:postgresql://localhost:5432/aiworkspace
+    username: aiworkspace
+    password: changeme
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jpa:
+    hibernate:
+      ddl-auto: validate
 server:
   port: 8080
-
 management:
   endpoints:
     web:
@@ -13,3 +19,11 @@ management:
   endpoint:
     health:
       show-details: always
+
+logging:
+  level:
+    org.flywaydb: DEBUG
+
+jwt:
+  secret: ${JWT_SECRET:4Mqy+gj3sKg3Lj6VmKFu/N3MfvjtF1IjSbKXlusflE4=}
+  expiration-ms: 900000
