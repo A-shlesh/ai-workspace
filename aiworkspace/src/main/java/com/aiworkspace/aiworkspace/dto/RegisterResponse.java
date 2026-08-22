@@ -1,3 +1,3 @@
-package com.aiworkspace.aiworkspace.user;
+package com.aiworkspace.aiworkspace.dto;
 
 public record RegisterResponse(String email) {}

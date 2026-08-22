@@ -27,3 +27,6 @@ logging:
 jwt:
   secret: ${JWT_SECRET:4Mqy+gj3sKg3Lj6VmKFu/N3MfvjtF1IjSbKXlusflE4=}
   expiration-ms: 900000
+
+app:
+  refresh-token-expiration-ms: ${REFRESH_TOKEN_EXPIRATION_MS:604800000}

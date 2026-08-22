@@ -1,4 +1,4 @@
-package com.aiworkspace.aiworkspace.user;
+package com.aiworkspace.aiworkspace.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

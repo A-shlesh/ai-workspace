@@ -1,4 +1,4 @@
-package com.aiworkspace.aiworkspace.user;
+package com.aiworkspace.aiworkspace.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
