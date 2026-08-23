@@ -57,7 +57,7 @@ public class AuthController {
             throw new InvalidCredentialsException("Invalid email or password");
         }
 
-        String accessToken = jwtService.generateToken(String.valueOf(user));
+        String accessToken = jwtService.generateToken(user.getEmail());
         RefreshToken refreshToken = refreshTokenService.createRefreshToken(user.getId());
         return ResponseEntity.ok(new LoginResponse(accessToken, refreshToken.getToken()));
     }
@@ -68,7 +68,7 @@ public class AuthController {
         refreshTokenService.verifyExpiration(refreshToken);
         User user = userRepository.findById(refreshToken.getUserId())
                 .orElseThrow(() -> new InvalidRefreshTokenException("User not found"));
-        String newAccessToken = jwtService.generateToken(String.valueOf(user));
+        String newAccessToken = jwtService.generateToken(user.getEmail());
         return ResponseEntity.ok(new AccessTokenResponse(newAccessToken));
     }
 
