@@ -34,3 +34,9 @@ jwt:
 
 app:
   refresh-token-expiration-ms: ${REFRESH_TOKEN_EXPIRATION_MS:604800000}
+
+minio:
+  endpoint: http://localhost:9000
+  access-key: ${MINIO_ROOT_USER:aiworkspace}
+  secret-key: ${MINIO_ROOT_PASSWORD:changeme123}
+  bucket: ${MINIO_BUCKET_NAME:aiworkspace-files}
