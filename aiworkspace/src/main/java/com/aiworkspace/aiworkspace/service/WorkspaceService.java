@@ -11,6 +11,7 @@ import com.aiworkspace.aiworkspace.entity.WorkspaceMember;
 import com.aiworkspace.aiworkspace.entity.WorkspaceRole;
 import com.aiworkspace.aiworkspace.repository.WorkspaceMemberRepository;
 import com.aiworkspace.aiworkspace.repository.WorkspaceRepository;
+import org.springframework.cache.CacheManager;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
@@ -21,11 +22,14 @@ public class WorkspaceService {
 
     private final WorkspaceRepository workspaceRepository;
     private final WorkspaceMemberRepository workspaceMemberRepository;
+    private final CacheManager cacheManager;
 
     public WorkspaceService(WorkspaceRepository workspaceRepository,
-                            WorkspaceMemberRepository workspaceMemberRepository) {
+                            WorkspaceMemberRepository workspaceMemberRepository,
+                            CacheManager cacheManager) {
         this.workspaceRepository = workspaceRepository;
         this.workspaceMemberRepository = workspaceMemberRepository;
+        this.cacheManager = cacheManager;
     }
 
     @Transactional
@@ -57,19 +61,39 @@ public class WorkspaceService {
     }
 
     @Transactional
-    @CacheEvict(value = "workspace", key = "#id")
     public Workspace renameWorkspace(UUID id, String newName) {
         Workspace workspace = getWorkspaceById(id);
         workspace.setName(newName);
-        return workspaceRepository.save(workspace);
+        Workspace saved = workspaceRepository.save(workspace);
+
+        evictWorkspaceCache(id);
+        List<WorkspaceMember> members = workspaceMemberRepository.findByWorkspaceId(id);
+        for (WorkspaceMember member : members) {
+            evictWorkspacesCache(member.getUser().getId());
+        }
+
+        return saved;
     }
 
     @Transactional
-    @CacheEvict(value = "workspace", key = "#id")
     public void deleteWorkspace(UUID id) {
         Workspace workspace = getWorkspaceById(id);
-        workspaceMemberRepository.deleteAll(workspaceMemberRepository.findByWorkspaceId(id));
+        List<WorkspaceMember> members = workspaceMemberRepository.findByWorkspaceId(id);
+        workspaceMemberRepository.deleteAll(members);
         workspaceRepository.delete(workspace);
+
+        evictWorkspaceCache(id);
+        for (WorkspaceMember member : members) {
+            evictWorkspacesCache(member.getUser().getId());
+        }
+    }
+
+    private void evictWorkspaceCache(UUID workspaceId) {
+        cacheManager.getCache("workspace").evict(workspaceId);
+    }
+
+    private void evictWorkspacesCache(UUID userId) {
+        cacheManager.getCache("workspaces").evict(userId);
     }
 
     public WorkspaceMember requireRole(UUID workspaceId, UUID userId, WorkspaceRole... allowed) {
