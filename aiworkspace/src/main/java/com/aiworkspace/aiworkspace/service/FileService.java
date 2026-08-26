@@ -4,17 +4,22 @@ import com.aiworkspace.aiworkspace.entity.FileMetadata;
 import com.aiworkspace.aiworkspace.entity.User;
 import com.aiworkspace.aiworkspace.entity.Workspace;
 import com.aiworkspace.aiworkspace.entity.WorkspaceRole;
+import com.aiworkspace.aiworkspace.exception.FileNotFoundException;
 import com.aiworkspace.aiworkspace.repository.FileRepository;
+import io.minio.GetPresignedObjectUrlArgs;
 import io.minio.MinioClient;
 import io.minio.PutObjectArgs;
+import io.minio.RemoveObjectArgs;
+import io.minio.http.Method;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.IOException;
+import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 
 @Service
 public class FileService {
@@ -68,5 +73,64 @@ public class FileService {
         fileMetadata.setSizeBytes(multipartFile.getSize());
 
         return fileRepository.save(fileMetadata);
+    }
+
+    public List<FileMetadata> listFiles(UUID workspaceId, User currentUser) {
+
+        workspaceService.requireRole(workspaceId, currentUser.getId(),
+                WorkspaceRole.OWNER, WorkspaceRole.EDITOR, WorkspaceRole.VIEWER);
+
+        return fileRepository.findByWorkspace_IdOrderByCreatedAtDesc(workspaceId);
+    }
+
+    public String getDownloadUrl(UUID workspaceId, UUID fileId, User currentUser) {
+
+        workspaceService.requireRole(workspaceId, currentUser.getId(),
+                WorkspaceRole.OWNER, WorkspaceRole.EDITOR, WorkspaceRole.VIEWER);
+
+        FileMetadata file = fileRepository.findByIdAndWorkspace_Id(fileId, workspaceId)
+                .orElseThrow(() -> new FileNotFoundException("File not found"));
+
+        try {
+            return minioClient.getPresignedObjectUrl(
+                    GetPresignedObjectUrlArgs.builder()
+                            .method(Method.GET)
+                            .bucket(bucketName)
+                            .object(file.getStorageKey())
+                            .expiry(10, TimeUnit.MINUTES)
+                            .build()
+            );
+        } catch (Exception e) {
+            log.error("Presigned URL generation failed for file {}: {}", fileId, e.getMessage());
+            throw new RuntimeException("Failed to generate download URL");
+        }
+    }
+
+    public void deleteFile(UUID workspaceId, UUID fileId, User currentUser) {
+
+        workspaceService.requireRole(workspaceId, currentUser.getId(),
+                WorkspaceRole.OWNER, WorkspaceRole.EDITOR);
+
+        FileMetadata file = fileRepository.findByIdAndWorkspace_Id(fileId, workspaceId)
+                .orElseThrow(() -> new FileNotFoundException("File not found"));
+
+        try {
+            minioClient.removeObject(
+                    RemoveObjectArgs.builder()
+                            .bucket(bucketName)
+                            .object(file.getStorageKey())
+                            .build()
+            );
+        } catch (Exception e) {
+            log.error("MinIO delete failed for file {}: {}", fileId, e.getMessage());
+            throw new RuntimeException("File deletion failed");
+        }
+
+        try {
+            fileRepository.delete(file);
+        } catch (Exception e) {
+            log.error("MinIO object removed but DB row delete failed for fileId={}: {}", fileId, e.getMessage());
+            throw new RuntimeException("File deletion partially failed — contact support");
+        }
     }
 }

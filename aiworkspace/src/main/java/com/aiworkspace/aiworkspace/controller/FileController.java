@@ -10,6 +10,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 @RestController
@@ -33,5 +35,40 @@ public class FileController {
         FileMetadata saved = fileService.uploadFile(workspaceId, file, currentUser);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(FileUploadResponse.from(saved));
+    }
+
+    @GetMapping
+    public ResponseEntity<List<FileUploadResponse>> listFiles(@PathVariable UUID workspaceId) {
+
+        User currentUser = currentUserService.getCurrentUser();
+        List<FileMetadata> files = fileService.listFiles(workspaceId, currentUser);
+
+        List<FileUploadResponse> response = files.stream()
+                .map(FileUploadResponse::from)
+                .toList();
+
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/{fileId}/download")
+    public ResponseEntity<Map<String, String>> downloadFile(
+            @PathVariable UUID workspaceId,
+            @PathVariable UUID fileId) {
+
+        User currentUser = currentUserService.getCurrentUser();
+        String url = fileService.getDownloadUrl(workspaceId, fileId, currentUser);
+
+        return ResponseEntity.ok(Map.of("url", url));
+    }
+
+    @DeleteMapping("/{fileId}")
+    public ResponseEntity<Void> deleteFile(
+            @PathVariable UUID workspaceId,
+            @PathVariable UUID fileId) {
+
+        User currentUser = currentUserService.getCurrentUser();
+        fileService.deleteFile(workspaceId, fileId, currentUser);
+
+        return ResponseEntity.noContent().build();
     }
 }
