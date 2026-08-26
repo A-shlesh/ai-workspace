@@ -11,6 +11,8 @@ import com.aiworkspace.aiworkspace.service.WorkspaceService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import com.aiworkspace.aiworkspace.dto.AddMemberRequest;
+import org.springframework.http.HttpStatus;
 
 import java.util.List;
 import java.util.UUID;
@@ -33,6 +35,14 @@ public class WorkspaceController {
         User user = currentUserService.getCurrentUser();
         Workspace workspace = workspaceService.createWorkspace(request.name(), user);
         return ResponseEntity.ok(toResponse(workspace, WorkspaceRole.OWNER));
+    }
+
+    @PostMapping("/{id}/members")
+    public ResponseEntity<Void> addMember(@PathVariable UUID id,
+                                          @Valid @RequestBody AddMemberRequest request) {
+        User user = currentUserService.getCurrentUser();
+        workspaceService.addMember(id, user.getId(), request.userId(), request.role());
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     @GetMapping
