@@ -5,16 +5,18 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4d507ac6-a886-4f3c-8dec-6485a63868df" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/controller/FileController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/AddMemberRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/FileUploadResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/exception/ConflictException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/exception/UserNotFoundException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/service/FileService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.env" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-service/.env.example" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-service/Dockerfile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-service/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-service/config.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-service/main.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-service/requirements.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-service/routers" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/aiworkspace/Dockerfile" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/controller/WorkspaceController.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/controller/WorkspaceController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/exception/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/exception/GlobalExceptionHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/service/WorkspaceService.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/service/WorkspaceService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/aiworkspace/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -70,7 +72,7 @@
     "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
     "last_directory_selection": "C:/Users/ashle/Downloads/aiworkspace/aiworkspace/src/test/java",
-    "last_opened_file_path": "C:/Users/ashle/Downloads/aiworkspace",
+    "last_opened_file_path": "C:/Users/ashle/Downloads/aiworkspace/aiworkspace",
     "project.structure.last.edited": "Project",
     "project.structure.proportion": "0.0",
     "project.structure.side.proportion": "0.0",
@@ -81,7 +83,12 @@
     <key name="CreateClassDialog.RecentsKey">
       <recent name="com.aiworkspace.aiworkspace.security" />
     </key>
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\ashle\Downloads\aiworkspace\aiworkspace" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\ashle\Downloads\aiworkspace\aiworkspace" />
+      <recent name="C:\Users\ashle\Downloads\aiworkspace" />
       <recent name="C:\Users\ashle\Downloads\aiworkspace\aiworkspace\src\test\resources" />
       <recent name="C:\Users\ashle\Downloads\aiworkspace\aiworkspace\src\test" />
     </key>
