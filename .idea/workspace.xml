@@ -5,18 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4d507ac6-a886-4f3c-8dec-6485a63868df" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.env" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ai-service/.env.example" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ai-service/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ai-service/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ai-service/config.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ai-service/main.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ai-service/requirements.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ai-service/routers" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aiworkspace/Dockerfile" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ai-service/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/ai-service/config.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ai-service/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/ai-service/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ai-service/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/ai-service/requirements.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ai-service/routers" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
