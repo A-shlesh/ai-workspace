@@ -4,3 +4,5 @@ pydantic-settings==2.7.1
 qdrant-client==1.12.2
 minio==7.2.13
 pypdf==5.1.0
+google-genai==1.22.0
+langgraph==1.2.11
