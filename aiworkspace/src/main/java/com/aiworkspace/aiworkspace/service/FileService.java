@@ -29,16 +29,19 @@ public class FileService {
     private final MinioClient minioClient;
     private final FileRepository fileRepository;
     private final WorkspaceService workspaceService;
+    private final FileIngestionService fileIngestionService;
 
     @Value("${minio.bucket}")
     private String bucketName;
 
     public FileService(MinioClient minioClient,
                        FileRepository fileRepository,
-                       WorkspaceService workspaceService) {
+                       WorkspaceService workspaceService,
+                       FileIngestionService fileIngestionService) {
         this.minioClient = minioClient;
         this.fileRepository = fileRepository;
         this.workspaceService = workspaceService;
+        this.fileIngestionService = fileIngestionService;
     }
 
     public FileMetadata uploadFile(UUID workspaceId, MultipartFile multipartFile, User currentUser) {
@@ -72,7 +75,11 @@ public class FileService {
         fileMetadata.setContentType(multipartFile.getContentType());
         fileMetadata.setSizeBytes(multipartFile.getSize());
 
-        return fileRepository.save(fileMetadata);
+        FileMetadata saved = fileRepository.save(fileMetadata);
+
+        fileIngestionService.triggerIngestion(saved);
+
+        return saved;
     }
 
     public List<FileMetadata> listFiles(UUID workspaceId, User currentUser) {

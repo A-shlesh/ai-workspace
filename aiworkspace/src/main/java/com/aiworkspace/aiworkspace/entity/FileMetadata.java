@@ -37,6 +37,10 @@ public class FileMetadata {
     @Column(name = "size_bytes", nullable = false)
     private Long sizeBytes;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "index_status", nullable = false)
+    private IndexStatus indexStatus = IndexStatus.PENDING;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 

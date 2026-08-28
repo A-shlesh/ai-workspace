@@ -1,0 +1,53 @@
+package com.aiworkspace.aiworkspace.service;
+
+import com.aiworkspace.aiworkspace.dto.AiQueryRequest;
+import com.aiworkspace.aiworkspace.dto.AiQueryResponse;
+import com.aiworkspace.aiworkspace.dto.IngestRequest;
+import com.aiworkspace.aiworkspace.exception.AiServiceException;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.MediaType;
+import org.springframework.http.client.JdkClientHttpRequestFactory;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
+
+import java.net.http.HttpClient;
+
+@Service
+public class AiServiceClient {
+
+    private final RestClient restClient;
+
+    public AiServiceClient(@Value("${ai.service.url}") String baseUrl) {
+        HttpClient jdkClient = HttpClient.newBuilder()
+                .version(HttpClient.Version.HTTP_1_1)
+                .build();
+
+        this.restClient = RestClient.builder()
+                .baseUrl(baseUrl)
+                .requestFactory(new JdkClientHttpRequestFactory(jdkClient))
+                .build();
+    }
+
+    public void ingest(IngestRequest request) {
+        restClient.post()
+                .uri("/internal/ingest")
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(request)
+                .retrieve()
+                .toBodilessEntity();
+    }
+
+    public AiQueryResponse query(AiQueryRequest request) {
+        try {
+            return restClient.post()
+                    .uri("/internal/query")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(request)
+                    .retrieve()
+                    .body(AiQueryResponse.class);
+        } catch (RestClientException e) {
+            throw new AiServiceException("ai-service query failed: " + e.getMessage());
+        }
+    }
+}
