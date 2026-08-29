@@ -1,3 +1,4 @@
+
 package com.aiworkspace.aiworkspace.exception;
 
 public class ForbiddenException extends RuntimeException {

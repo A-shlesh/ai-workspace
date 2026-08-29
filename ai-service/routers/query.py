@@ -1,7 +1,11 @@
+import logging
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
 from services.rag_graph import rag_graph
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
@@ -28,13 +32,16 @@ def query(req: QueryRequest):
         result = rag_graph.invoke({
             "question": req.question,
             "workspace_id": req.workspace_id,
+            "tool_calls_made": [],
             "retrieved_chunks": [],
             "answer": "",
             "sources": [],
         })
     except RuntimeError as e:
-        raise HTTPException(status_code=502, detail=str(e))
+        logger.error("RAG pipeline RuntimeError: %s", e)
+        raise HTTPException(status_code=502, detail="AI service temporarily unavailable")
     except Exception as e:
-        raise HTTPException(status_code=503, detail=f"RAG pipeline unavailable: {e}")
+        logger.error("RAG pipeline unexpected error: %s", e)
+        raise HTTPException(status_code=503, detail="AI service temporarily unavailable")
 
     return QueryResponse(answer=result["answer"], sources=result["sources"])
