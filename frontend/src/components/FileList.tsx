@@ -15,6 +15,18 @@ function formatSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+const statusStyles: Record<string, string> = {
+  PENDING: "bg-yellow-900 text-yellow-300",
+  INDEXED: "bg-green-900 text-green-300",
+  FAILED: "bg-red-900 text-red-300",
+};
+
+const statusLabels: Record<string, string> = {
+  PENDING: "Indexing...",
+  INDEXED: "Ready",
+  FAILED: "Failed",
+};
+
 export default function FileList({ workspaceId, accessToken, canManageFiles, refreshKey }: FileListProps) {
   const [files, setFiles] = useState<FileMetadata[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -72,7 +84,12 @@ export default function FileList({ workspaceId, accessToken, canManageFiles, ref
           {files.map((file) => (
             <li key={file.id} className="flex items-center justify-between px-4 py-3">
               <div>
-                <p className="text-white">{file.originalFilename}</p>
+                <div className="flex items-center gap-2">
+                  <p className="text-white">{file.originalFilename}</p>
+                  <span className={`text-xs px-2 py-0.5 rounded ${statusStyles[file.indexStatus] ?? "bg-neutral-800 text-neutral-400"}`}>
+                    {statusLabels[file.indexStatus] ?? file.indexStatus}
+                  </span>
+                </div>
                 <p className="text-xs text-neutral-500">
                   {formatSize(file.sizeBytes)} · {new Date(file.createdAt).toLocaleDateString()}
                 </p>

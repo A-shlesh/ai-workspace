@@ -5,6 +5,7 @@ import * as workspaceApi from "../api/workspace";
 import type { Workspace } from "../api/workspace";
 import FileUpload from "../components/FileUpload";
 import FileList from "../components/FileList";
+import WorkspaceQuery from "../components/WorkspaceQuery";
 
 export default function WorkspaceDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -169,7 +170,7 @@ export default function WorkspaceDetailPage() {
           </div>
         )}
 
-        <div className="mt-6 border-t border-neutral-800 pt-6">
+         <div className="mt-6 border-t border-neutral-800 pt-6">
           <h2 className="text-lg font-semibold mb-2">Files</h2>
           {canManageFiles && (
             <FileUpload
@@ -185,6 +186,8 @@ export default function WorkspaceDetailPage() {
             refreshKey={fileRefreshKey}
           />
         </div>
+
+        <WorkspaceQuery workspaceId={id!} accessToken={accessToken!} refreshKey={fileRefreshKey} />
       </div>
     </div>
   );

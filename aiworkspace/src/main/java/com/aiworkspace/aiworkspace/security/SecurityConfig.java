@@ -28,7 +28,7 @@ public class SecurityConfig {
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/actuator/health", "/auth/register", "/auth/login", "/auth/refresh", "/auth/logout","/api/test/**").permitAll()
+                        .requestMatchers("/actuator/health", "/actuator/threaddump", "/auth/register", "/auth/login", "/auth/refresh", "/auth/logout","/api/test/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex

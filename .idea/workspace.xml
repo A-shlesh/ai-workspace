@@ -5,23 +5,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4d507ac6-a886-4f3c-8dec-6485a63868df" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/config/AsyncConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/controller/WorkspaceQueryController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/AiQueryRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/AiQueryResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/IngestRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/WorkspaceQueryRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/entity/IndexStatus.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/exception/AiServiceException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/service/AiServiceClient.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/service/FileIngestionService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aiworkspace/src/main/resources/db/migration/V5__add__index__status_to_files.sql" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/entity/FileMetadata.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/entity/FileMetadata.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/FileUploadResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/FileUploadResponse.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/exception/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/exception/GlobalExceptionHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/service/FileService.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/service/FileService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/security/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/security/SecurityConfig.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/resources/application.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/api/files.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/api/files.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/FileList.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/FileList.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/pages/WorkspaceDetailPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/pages/WorkspaceDetailPage.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

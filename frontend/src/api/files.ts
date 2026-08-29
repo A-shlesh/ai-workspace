@@ -5,6 +5,7 @@ export interface FileMetadata {
   originalFilename: string;
   contentType: string;
   sizeBytes: number;
+  indexStatus: "PENDING" | "INDEXED" | "FAILED";
   createdAt: string;
 }
 

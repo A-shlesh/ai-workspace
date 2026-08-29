@@ -13,13 +13,17 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 25MB
 server:
   port: 8080
 management:
   endpoints:
     web:
       exposure:
-        include: health
+        include: health,threaddump
   endpoint:
     health:
       show-details: always
