@@ -28,7 +28,10 @@ public class SecurityConfig {
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/actuator/health", "/actuator/threaddump", "/auth/register", "/auth/login", "/auth/refresh", "/auth/logout","/api/test/**").permitAll()
+                        // /internal/** is service-to-service (ai-service -> backend, Part 28).
+                        // TODO(hardening): trusted only by docker-network isolation right now,
+                        // same trust boundary /internal/ingest relies on from the other direction.
+                        .requestMatchers("/actuator/health", "/actuator/threaddump", "/auth/register", "/auth/login", "/auth/refresh", "/auth/logout","/api/test/**", "/internal/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex

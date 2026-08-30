@@ -91,6 +91,8 @@ services:
     container_name: aiworkspace-ai-service
     ports:
       - "8000:8000"
+    environment:
+      SPRING_BOOT_BASE_URL: http://host.docker.internal:8080
     env_file:
       - ./ai-service/.env
     depends_on:

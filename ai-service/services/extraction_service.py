@@ -55,16 +55,33 @@ def _chunk_text(text: str) -> list[dict]:
     return chunks
 
 
-def extract_and_chunk(storage_key: str, content_type: str | None = None) -> list[dict]:
+def download_object(storage_key: str) -> bytes:
     try:
         response = _minio_client.get_object(settings.minio_bucket, storage_key)
         data = response.read()
         response.close()
         response.release_conn()
+        return data
     except S3Error as e:
         if e.code == "NoSuchKey":
             raise HTTPException(status_code=404, detail=f"File not found: {storage_key}")
         raise HTTPException(status_code=500, detail=f"MinIO error: {e.code}")
 
+
+def extract_full_text(storage_key: str, content_type: str | None = None) -> str:
+    """Full extracted text, no chunking — used by edit_tool for section splicing / full regen."""
+    data = download_object(storage_key)
+    return _extract_text(data, storage_key, content_type)
+
+
+def upload_object(storage_key: str, data: bytes, content_type: str) -> None:
+    """Writes a new object to the same bucket — used by edit_tool to save new file versions."""
+    _minio_client.put_object(
+        settings.minio_bucket, storage_key, io.BytesIO(data), length=len(data), content_type=content_type
+    )
+
+
+def extract_and_chunk(storage_key: str, content_type: str | None = None) -> list[dict]:
+    data = download_object(storage_key)
     text = _extract_text(data, storage_key, content_type)
     return _chunk_text(text)

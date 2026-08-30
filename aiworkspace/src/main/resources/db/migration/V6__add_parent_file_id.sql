@@ -1,0 +1,1 @@
+ALTER TABLE files ADD COLUMN parent_file_id UUID NULL REFERENCES files(id);

@@ -1,0 +1,91 @@
+from typing import Any, Dict, List
+
+from google import genai
+from qdrant_client import QdrantClient
+from qdrant_client.models import Filter, FieldCondition, MatchValue
+
+from config import settings
+
+MAX_CONTEXT_CHARS = 12000  # rough token-budget guard before hitting Gemini
+SCROLL_BATCH_SIZE = 100
+
+client = genai.Client(api_key=settings.gemini_api_key)
+qdrant = QdrantClient(url=settings.qdrant_url)
+
+
+def _fetch_all_chunks(workspace_id: str) -> List[Dict[str, Any]]:
+    workspace_filter = Filter(
+        must=[FieldCondition(key="workspace_id", match=MatchValue(value=workspace_id))]
+    )
+    chunks: List[Dict[str, Any]] = []
+    offset = None
+    while True:
+        points, offset = qdrant.scroll(
+            collection_name="documents",
+            scroll_filter=workspace_filter,
+            limit=SCROLL_BATCH_SIZE,
+            offset=offset,
+            with_payload=True,
+        )
+        chunks.extend(
+            {
+                "file_id": p.payload["file_id"],
+                "chunk_index": p.payload["chunk_index"],
+                "text": p.payload["text"],
+            }
+            for p in points
+        )
+        if offset is None:
+            break
+    return chunks
+
+
+def summarize_workspace(question: str, workspace_id: str) -> Dict[str, Any]:
+    """Returns {"summary": str, "sources": [{"file_id", "chunk_index", "text"}, ...]}.
+    One source per file (first chunk seen, text truncated to 200 chars as an excerpt).
+    Empty summary + empty sources means nothing to summarize (wrong/empty workspace)."""
+    chunks = _fetch_all_chunks(workspace_id)
+    if not chunks:
+        return {"summary": "", "sources": []}
+
+    chunks.sort(key=lambda c: (c["file_id"], c["chunk_index"]))
+
+    context_parts: List[str] = []
+    used_chars = 0
+    seen_file_ids: List[str] = []
+    representative_chunks: Dict[str, Dict[str, Any]] = {}  # first chunk seen per file_id
+    for c in chunks:
+        piece = f"[{c['file_id']}] {c['text']}"
+        if used_chars + len(piece) > MAX_CONTEXT_CHARS:
+            break
+        context_parts.append(piece)
+        used_chars += len(piece)
+        if c["file_id"] not in seen_file_ids:
+            seen_file_ids.append(c["file_id"])
+            representative_chunks[c["file_id"]] = c
+
+    prompt = (
+        "Summarize the following workspace documents concisely, covering the "
+        "main points across all files. Use the user's request for framing if relevant.\n\n"
+        f"User request: {question}\n\n"
+        f"Documents:\n{chr(10).join(context_parts)}"
+    )
+
+    try:
+        resp = client.models.generate_content(
+            model="gemini-3.6-flash",
+            contents=prompt,
+        )
+        summary = resp.text
+    except Exception as e:
+        raise RuntimeError(f"Gemini summarization failed: {e}") from e
+
+    sources = [
+        {
+            "file_id": fid,
+            "chunk_index": representative_chunks[fid]["chunk_index"],
+            "text": representative_chunks[fid]["text"][:200],  # excerpt, not full chunk
+        }
+        for fid in seen_file_ids
+    ]
+    return {"summary": summary, "sources": sources}

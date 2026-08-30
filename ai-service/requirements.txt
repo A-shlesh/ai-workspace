@@ -6,3 +6,4 @@ minio==7.2.13
 pypdf==5.1.0
 google-genai==1.22.0
 langgraph==1.2.11
+httpx==0.28.1

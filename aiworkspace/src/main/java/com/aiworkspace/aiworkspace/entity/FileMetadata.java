@@ -41,6 +41,10 @@ public class FileMetadata {
     @Column(name = "index_status", nullable = false)
     private IndexStatus indexStatus = IndexStatus.PENDING;
 
+    // Part 28: set when this row is an edited version of another file; null for originals.
+    @Column(name = "parent_file_id")
+    private UUID parentFileId;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 

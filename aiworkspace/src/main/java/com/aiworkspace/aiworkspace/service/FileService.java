@@ -140,4 +140,37 @@ public class FileService {
             throw new RuntimeException("File deletion partially failed — contact support");
         }
     }
+
+    // --- Part 28: internal endpoints for ai-service edit_document tool ---
+
+    // Used by GET /internal/files/{fileId}. Returns null (not throws) on mismatch/missing,
+    // so the controller can return a clean 404 without leaking cross-tenant existence.
+    public FileMetadata getFileForInternalUse(UUID fileId, UUID workspaceId) {
+        return fileRepository.findByIdAndWorkspace_Id(fileId, workspaceId).orElse(null);
+    }
+
+    // Used by POST /internal/files. Reuses the same triggerIngestion path as uploadFile —
+    // no parallel ingestion trigger. uploadedBy is copied from the parent (no acting user
+    // exists in the agent context).
+    public FileMetadata createFileVersion(UUID workspaceId, UUID parentFileId, String storageKey,
+                                          String originalFilename, String contentType, Long sizeBytes) {
+
+        FileMetadata parent = fileRepository.findByIdAndWorkspace_Id(parentFileId, workspaceId)
+                .orElseThrow(() -> new FileNotFoundException("Parent file not found"));
+
+        Workspace workspace = workspaceService.getWorkspaceById(workspaceId);
+
+        FileMetadata version = new FileMetadata();
+        version.setWorkspace(workspace);
+        version.setUploadedBy(parent.getUploadedBy());
+        version.setOriginalFilename(originalFilename);
+        version.setStorageKey(storageKey);
+        version.setContentType(contentType);
+        version.setSizeBytes(sizeBytes);
+        version.setParentFileId(parentFileId);
+
+        FileMetadata saved = fileRepository.save(version);
+        fileIngestionService.triggerIngestion(saved);
+        return saved;
+    }
 }
