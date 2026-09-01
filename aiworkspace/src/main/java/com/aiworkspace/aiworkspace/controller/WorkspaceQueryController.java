@@ -2,14 +2,18 @@ package com.aiworkspace.aiworkspace.controller;
 
 import com.aiworkspace.aiworkspace.dto.AiQueryRequest;
 import com.aiworkspace.aiworkspace.dto.AiQueryResponse;
+import com.aiworkspace.aiworkspace.dto.MessageSource;
 import com.aiworkspace.aiworkspace.dto.WorkspaceQueryRequest;
+import com.aiworkspace.aiworkspace.entity.Conversation;
 import com.aiworkspace.aiworkspace.entity.User;
 import com.aiworkspace.aiworkspace.entity.WorkspaceRole;
 import com.aiworkspace.aiworkspace.service.AiServiceClient;
+import com.aiworkspace.aiworkspace.service.ConversationService;
 import com.aiworkspace.aiworkspace.service.CurrentUserService;
 import com.aiworkspace.aiworkspace.service.WorkspaceService;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -19,28 +23,39 @@ public class WorkspaceQueryController {
     private final WorkspaceService workspaceService;
     private final AiServiceClient aiServiceClient;
     private final CurrentUserService currentUserService;
+    private final ConversationService conversationService;
 
     public WorkspaceQueryController(WorkspaceService workspaceService,
                                     AiServiceClient aiServiceClient,
-                                    CurrentUserService currentUserService) {
+                                    CurrentUserService currentUserService,
+                                    ConversationService conversationService) {
         this.workspaceService = workspaceService;
         this.aiServiceClient = aiServiceClient;
         this.currentUserService = currentUserService;
+        this.conversationService = conversationService;
     }
 
     @PostMapping("/query")
     public AiQueryResponse query(@PathVariable UUID workspaceId,
                                  @RequestBody WorkspaceQueryRequest request) {
 
-        // getWorkspaceById throws WorkspaceNotFoundException first → 404
         workspaceService.getWorkspaceById(workspaceId);
 
         User currentUser = currentUserService.getCurrentUser();
 
-        // requireRole throws ForbiddenException second → 403
         workspaceService.requireRole(workspaceId, currentUser.getId(),
                 WorkspaceRole.OWNER, WorkspaceRole.EDITOR, WorkspaceRole.VIEWER);
 
-        return aiServiceClient.query(new AiQueryRequest(request.question(), workspaceId.toString()));
+        Conversation conversation = conversationService.resolveConversation(workspaceId, request.conversationId(), currentUser);
+        conversationService.saveMessage(conversation, "user", request.question(), null, null);
+
+        AiQueryResponse response = aiServiceClient.query(new AiQueryRequest(request.question(), workspaceId.toString()));
+
+        List<MessageSource> sources = response.sources().stream()
+                .map(s -> new MessageSource(s.fileId(), s.chunkIndex(), s.text()))
+                .toList();
+        conversationService.saveMessage(conversation, "assistant", response.answer(), response.responseType(), sources);
+
+        return response;
     }
 }

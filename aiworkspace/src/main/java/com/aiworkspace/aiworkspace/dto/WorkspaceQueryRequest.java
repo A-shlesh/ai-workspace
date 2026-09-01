@@ -1,3 +1,5 @@
 package com.aiworkspace.aiworkspace.dto;
 
-public record WorkspaceQueryRequest(String question) {}
+import java.util.UUID;
+
+public record WorkspaceQueryRequest(String question, UUID conversationId) {}

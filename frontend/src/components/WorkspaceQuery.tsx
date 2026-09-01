@@ -1,7 +1,8 @@
-import { useState, useEffect, useCallback } from "react";
-import { queryWorkspace, type QueryResponse } from "../api/query";
+import { useState, useEffect, useCallback, useRef } from "react";
+import { streamWorkspaceQuery, type StreamSource, type EditMetadata } from "../api/queryStream";
 import * as filesApi from "../api/files";
 import type { FileMetadata } from "../api/files";
+import EditProposalCard from "./EditProposalCard";
 
 interface WorkspaceQueryProps {
   workspaceId: string;
@@ -32,9 +33,13 @@ function renderAnswer(text: string) {
 export default function WorkspaceQuery({ workspaceId, accessToken, refreshKey }: WorkspaceQueryProps) {
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<QueryResponse | null>(null);
+  const [answer, setAnswer] = useState("");
+  const [sources, setSources] = useState<StreamSource[]>([]);
+  const [responseType, setResponseType] = useState<string | null>(null);
+  const [editMetadata, setEditMetadata] = useState<EditMetadata | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [files, setFiles] = useState<FileMetadata[]>([]);
+  const answerRef = useRef("");
 
   const fetchFiles = useCallback(async () => {
     try {
@@ -56,15 +61,32 @@ export default function WorkspaceQuery({ workspaceId, accessToken, refreshKey }:
     if (!question.trim() || loading) return;
     setLoading(true);
     setError(null);
-    setResult(null);
-    try {
-      const res = await queryWorkspace(accessToken, workspaceId, question);
-      setResult(res);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong");
-    } finally {
-      setLoading(false);
-    }
+    setAnswer("");
+    setSources([]);
+    setResponseType(null);
+    setEditMetadata(null);
+    answerRef.current = "";
+
+    await streamWorkspaceQuery(accessToken, workspaceId, question, {
+      onSources: (s) => setSources(s),
+      onToken: (content) => {
+        answerRef.current += content;
+        setAnswer(answerRef.current);
+      },
+      onDone: (payload) => {
+        setAnswer(payload.answer);
+        setSources(payload.sources);
+        setResponseType(payload.responseType);
+        setEditMetadata(payload.editMetadata);
+        setLoading(false);
+      },
+      onError: (message) => {
+        setError(message);
+        setLoading(false);
+      },
+    });
+
+    setLoading(false);
   };
 
   return (
@@ -90,21 +112,26 @@ export default function WorkspaceQuery({ workspaceId, accessToken, refreshKey }:
 
       {error && <p className="text-red-600 text-sm mt-3">{error}</p>}
 
-      {result && (
+      {(answer || sources.length > 0) && !error && (
         <div className="mt-4">
-          <div className="text-white">{renderAnswer(result.answer)}</div>
+          <div className="text-white">{renderAnswer(answer)}</div>
 
-          {result.sources.length === 0 ? (
-            <p className="text-neutral-500 text-sm italic mt-2">No relevant context found.</p>
-          ) : (
-            <ul className="mt-3 space-y-1 border-t border-neutral-800 pt-2">
-              {result.sources.map((s, i) => (
-                <li key={`${s.fileId}-${s.chunkIndex}-${i}`} className="text-xs text-neutral-500">
-                  From: {fileName(s.fileId)} (chunk {s.chunkIndex})
-                </li>
-              ))}
-            </ul>
+          {responseType === "edit" && editMetadata && (
+            <EditProposalCard workspaceId={workspaceId} accessToken={accessToken} metadata={editMetadata} />
           )}
+
+          {responseType !== "edit" &&
+            (sources.length === 0 && !loading ? (
+              <p className="text-neutral-500 text-sm italic mt-2">No relevant context found.</p>
+            ) : sources.length > 0 ? (
+              <ul className="mt-3 space-y-1 border-t border-neutral-800 pt-2">
+                {sources.map((s, i) => (
+                  <li key={`${s.fileId}-${s.chunkIndex}-${i}`} className="text-xs text-neutral-500">
+                    From: {fileName(s.fileId)} (chunk {s.chunkIndex})
+                  </li>
+                ))}
+              </ul>
+            ) : null)}
         </div>
       )}
     </div>

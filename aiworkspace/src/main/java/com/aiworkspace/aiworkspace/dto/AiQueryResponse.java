@@ -1,8 +1,11 @@
 package com.aiworkspace.aiworkspace.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.util.List;
 
-public record AiQueryResponse(String answer, List<Source> sources) {
+public record AiQueryResponse(String answer, List<Source> sources,
+                              @JsonProperty("response_type") String responseType) {
 
     public record Source(
             @com.fasterxml.jackson.annotation.JsonProperty("file_id") String fileId,
