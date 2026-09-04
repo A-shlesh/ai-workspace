@@ -2,6 +2,7 @@ package com.aiworkspace.aiworkspace.controller;
 
 import com.aiworkspace.aiworkspace.dto.AiQueryRequest;
 import com.aiworkspace.aiworkspace.dto.AiQueryResponse;
+import com.aiworkspace.aiworkspace.dto.ConversationSearchResult;
 import com.aiworkspace.aiworkspace.dto.MessageSource;
 import com.aiworkspace.aiworkspace.dto.WorkspaceQueryRequest;
 import com.aiworkspace.aiworkspace.entity.Conversation;
@@ -57,5 +58,19 @@ public class WorkspaceQueryController {
         conversationService.saveMessage(conversation, "assistant", response.answer(), response.responseType(), sources);
 
         return response;
+    }
+
+    @GetMapping("/conversations/search")
+    public List<ConversationSearchResult> searchConversations(@PathVariable UUID workspaceId,
+                                                              @RequestParam(name = "q", required = false) String query) {
+
+        workspaceService.getWorkspaceById(workspaceId);
+
+        User currentUser = currentUserService.getCurrentUser();
+
+        workspaceService.requireRole(workspaceId, currentUser.getId(),
+                WorkspaceRole.OWNER, WorkspaceRole.EDITOR, WorkspaceRole.VIEWER);
+
+        return conversationService.searchMessages(workspaceId, query);
     }
 }

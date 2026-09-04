@@ -1,5 +1,6 @@
 package com.aiworkspace.aiworkspace.service;
 
+import com.aiworkspace.aiworkspace.dto.ConversationSearchResult;
 import com.aiworkspace.aiworkspace.dto.MessageSource;
 import com.aiworkspace.aiworkspace.entity.Conversation;
 import com.aiworkspace.aiworkspace.entity.Message;
@@ -8,10 +9,12 @@ import com.aiworkspace.aiworkspace.entity.Workspace;
 import com.aiworkspace.aiworkspace.exception.ConversationNotFoundException;
 import com.aiworkspace.aiworkspace.repository.ConversationRepository;
 import com.aiworkspace.aiworkspace.repository.MessageRepository;
+import com.aiworkspace.aiworkspace.repository.MessageSearchProjection;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
@@ -71,5 +74,23 @@ public class ConversationService {
 
     public List<Message> listMessages(UUID conversationId) {
         return messageRepository.findByConversation_IdOrderByCreatedAtAsc(conversationId);
+    }
+
+    public List<ConversationSearchResult> searchMessages(UUID workspaceId, String query) {
+        if (query == null || query.isBlank()) {
+            return Collections.emptyList();
+        }
+        List<MessageSearchProjection> rows = messageRepository.searchMessages(workspaceId, query.trim());
+        return rows.stream()
+                .map(r -> new ConversationSearchResult(
+                        r.getConversationId(),
+                        r.getConversationTitle(),
+                        r.getMessageId(),
+                        r.getRole(),
+                        r.getSnippet(),
+                        r.getCreatedAt(),
+                        r.getRank() == null ? 0.0 : r.getRank()
+                ))
+                .toList();
     }
 }
