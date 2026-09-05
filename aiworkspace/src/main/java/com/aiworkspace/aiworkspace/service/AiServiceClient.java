@@ -3,6 +3,8 @@ package com.aiworkspace.aiworkspace.service;
 import com.aiworkspace.aiworkspace.dto.AiQueryRequest;
 import com.aiworkspace.aiworkspace.dto.AiQueryResponse;
 import com.aiworkspace.aiworkspace.dto.IngestRequest;
+import com.aiworkspace.aiworkspace.dto.SummarizeConversationRequest;
+import com.aiworkspace.aiworkspace.dto.SummarizeConversationResponse;
 import com.aiworkspace.aiworkspace.exception.AiServiceException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
@@ -48,6 +50,19 @@ public class AiServiceClient {
                     .body(AiQueryResponse.class);
         } catch (RestClientException e) {
             throw new AiServiceException("ai-service query failed: " + e.getMessage());
+        }
+    }
+
+    public SummarizeConversationResponse summarizeConversation(SummarizeConversationRequest request) {
+        try {
+            return restClient.post()
+                    .uri("/internal/summarize-conversation")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(request)
+                    .retrieve()
+                    .body(SummarizeConversationResponse.class);
+        } catch (RestClientException e) {
+            throw new AiServiceException("ai-service summarization failed: " + e.getMessage());
         }
     }
 }

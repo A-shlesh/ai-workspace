@@ -6,6 +6,7 @@ from routers import extraction
 from services.qdrant_service import ensure_collection
 from routers import ingestion
 from routers import query as query_router
+from routers import summarization
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("ai-service")
@@ -15,6 +16,7 @@ app.include_router(extraction.router)
 app.on_event("startup")(ensure_collection)
 app.include_router(ingestion.router)
 app.include_router(query_router.router)
+app.include_router(summarization.router)
 
 
 @app.on_event("startup")

@@ -13,6 +13,7 @@ import com.aiworkspace.aiworkspace.service.ConversationService;
 import com.aiworkspace.aiworkspace.service.CurrentUserService;
 import com.aiworkspace.aiworkspace.service.WorkspaceService;
 import org.springframework.web.bind.annotation.*;
+import com.aiworkspace.aiworkspace.dto.ConversationSummary;
 
 import java.util.List;
 import java.util.UUID;
@@ -72,5 +73,20 @@ public class WorkspaceQueryController {
                 WorkspaceRole.OWNER, WorkspaceRole.EDITOR, WorkspaceRole.VIEWER);
 
         return conversationService.searchMessages(workspaceId, query);
+    }
+
+    @GetMapping("/conversations")
+    public List<ConversationSummary> listConversations(@PathVariable UUID workspaceId) {
+
+        workspaceService.getWorkspaceById(workspaceId);
+
+        User currentUser = currentUserService.getCurrentUser();
+
+        workspaceService.requireRole(workspaceId, currentUser.getId(),
+                WorkspaceRole.OWNER, WorkspaceRole.EDITOR, WorkspaceRole.VIEWER);
+
+        return conversationService.listConversations(workspaceId).stream()
+                .map(c -> new ConversationSummary(c.getId(), c.getTitle(), c.getCreatedAt(), c.getUpdatedAt()))
+                .toList();
     }
 }

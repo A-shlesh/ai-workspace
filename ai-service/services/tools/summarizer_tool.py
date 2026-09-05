@@ -89,3 +89,36 @@ def summarize_workspace(question: str, workspace_id: str) -> Dict[str, Any]:
         for fid in seen_file_ids
     ]
     return {"summary": summary, "sources": sources}
+
+def summarize_conversation(messages: List[Dict[str, str]]) -> Dict[str, str]:
+    """messages: [{"role": "user"|"assistant", "content": str}, ...] in chronological order.
+    Takes most-recent messages first until MAX_CONTEXT_CHARS is hit, then restores chronological order."""
+    if not messages:
+        return {"summary": "Nothing to summarize yet."}
+
+    selected: List[Dict[str, str]] = []
+    used_chars = 0
+    for m in reversed(messages):
+        piece_len = len(m["content"]) + 20  # rough allowance for role label + formatting
+        if used_chars + piece_len > MAX_CONTEXT_CHARS:
+            break
+        selected.append(m)
+        used_chars += piece_len
+    selected.reverse()
+
+    transcript = "\n".join(f"{m['role'].upper()}: {m['content']}" for m in selected)
+
+    prompt = (
+        "Summarize the following conversation concisely, capturing the main "
+        "topics discussed and any conclusions or decisions reached.\n\n"
+        f"Conversation:\n{transcript}"
+    )
+
+    try:
+        resp = client.models.generate_content(
+            model="gemini-3.6-flash",
+            contents=prompt,
+        )
+        return {"summary": resp.text}
+    except Exception as e:
+        raise RuntimeError(f"Gemini conversation summarization failed: {e}") from e

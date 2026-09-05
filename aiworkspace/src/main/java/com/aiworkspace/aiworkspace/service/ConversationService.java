@@ -6,6 +6,7 @@ import com.aiworkspace.aiworkspace.entity.Conversation;
 import com.aiworkspace.aiworkspace.entity.Message;
 import com.aiworkspace.aiworkspace.entity.User;
 import com.aiworkspace.aiworkspace.entity.Workspace;
+import com.aiworkspace.aiworkspace.entity.WorkspaceRole;
 import com.aiworkspace.aiworkspace.exception.ConversationNotFoundException;
 import com.aiworkspace.aiworkspace.repository.ConversationRepository;
 import com.aiworkspace.aiworkspace.repository.MessageRepository;
@@ -70,6 +71,13 @@ public class ConversationService {
     public Conversation getConversationById(UUID conversationId) {
         return conversationRepository.findById(conversationId)
                 .orElseThrow(() -> new ConversationNotFoundException("Conversation not found"));
+    }
+
+    public Conversation getConversationForUser(UUID conversationId, User currentUser) {
+        Conversation conversation = getConversationById(conversationId);
+        workspaceService.requireRole(conversation.getWorkspace().getId(), currentUser.getId(),
+                WorkspaceRole.OWNER, WorkspaceRole.EDITOR, WorkspaceRole.VIEWER);
+        return conversation;
     }
 
     public List<Message> listMessages(UUID conversationId) {
