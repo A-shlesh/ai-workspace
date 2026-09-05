@@ -6,12 +6,16 @@ import com.aiworkspace.aiworkspace.dto.WorkspaceQueryRequest;
 import com.aiworkspace.aiworkspace.entity.Conversation;
 import com.aiworkspace.aiworkspace.entity.User;
 import com.aiworkspace.aiworkspace.entity.WorkspaceRole;
+import com.aiworkspace.aiworkspace.security.RequestIdFilter;
 import com.aiworkspace.aiworkspace.service.ConversationService;
 import com.aiworkspace.aiworkspace.service.CurrentUserService;
 import com.aiworkspace.aiworkspace.service.WorkspaceService;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -25,6 +29,8 @@ import java.util.concurrent.atomic.AtomicReference;
 @RestController
 @RequestMapping("/workspaces/{workspaceId}")
 public class WorkspaceQueryStreamController {
+
+    private static final Logger log = LoggerFactory.getLogger(WorkspaceQueryStreamController.class);
 
     private final WorkspaceService workspaceService;
     private final CurrentUserService currentUserService;
@@ -56,12 +62,17 @@ public class WorkspaceQueryStreamController {
         Conversation conversation = conversationService.resolveConversation(workspaceId, request.conversationId(), currentUser);
         conversationService.saveMessage(conversation, "user", request.question(), null, null);
 
+        String requestId = MDC.get(RequestIdFilter.MDC_KEY);
+        log.info("Stream query started: workspaceId={}, conversationId={}, userId={}",
+                workspaceId, conversation.getId(), currentUser.getId());
+
         SseEmitter emitter = new SseEmitter(300_000L); // 5 min ceiling, generous for LLM latency
         AtomicReference<Disposable> subscriptionRef = new AtomicReference<>();
         AtomicReference<JsonNode> donePayloadRef = new AtomicReference<>();
 
         Disposable subscription = aiServiceWebClient.post()
                 .uri("/internal/query/stream")
+                .header(RequestIdFilter.REQUEST_ID_HEADER, requestId)
                 .contentType(MediaType.APPLICATION_JSON)
                 .accept(MediaType.TEXT_EVENT_STREAM)
                 .bodyValue(new AiQueryRequest(request.question(), workspaceId.toString()))
@@ -79,9 +90,15 @@ public class WorkspaceQueryStreamController {
                                 emitter.completeWithError(e);
                             }
                         },
-                        emitter::completeWithError,
+                        err -> {
+                            log.error("Stream query failed: workspaceId={}, conversationId={}, error={}",
+                                    workspaceId, conversation.getId(), err.getMessage());
+                            emitter.completeWithError(err);
+                        },
                         () -> {
                             persistAssistantMessage(conversation, donePayloadRef.get());
+                            log.info("Stream query completed: workspaceId={}, conversationId={}",
+                                    workspaceId, conversation.getId());
                             emitter.complete();
                         }
                 );
@@ -101,12 +118,12 @@ public class WorkspaceQueryStreamController {
                 donePayloadRef.set(node);
             }
         } catch (Exception ignored) {
-            // non-JSON or malformed chunk — skip capture, live stream to client is unaffected
+
         }
     }
 
     private void persistAssistantMessage(Conversation conversation, JsonNode donePayload) {
-        if (donePayload == null) return; // stream errored before "done" — nothing to persist
+        if (donePayload == null) return;
         String answer = donePayload.path("answer").asText("");
         String responseType = donePayload.hasNonNull("response_type") ? donePayload.get("response_type").asText() : null;
         List<MessageSource> sources = objectMapper.convertValue(

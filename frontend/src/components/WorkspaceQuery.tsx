@@ -3,31 +3,12 @@ import { streamWorkspaceQuery, type StreamSource, type EditMetadata } from "../a
 import * as filesApi from "../api/files";
 import type { FileMetadata } from "../api/files";
 import EditProposalCard from "./EditProposalCard";
+import { renderAnswer } from "../utils/textFormat";
 
 interface WorkspaceQueryProps {
   workspaceId: string;
   accessToken: string;
   refreshKey: number;
-}
-
-function renderInlineBold(text: string) {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g);
-  return parts.map((part, i) =>
-    part.startsWith("**") && part.endsWith("**") ? (
-      <strong key={i}>{part.slice(2, -2)}</strong>
-    ) : (
-      <span key={i}>{part}</span>
-    )
-  );
-}
-
-function renderAnswer(text: string) {
-  const lines = text.split("\n").filter((line) => line.trim() !== "");
-  return lines.map((line, i) => (
-    <p key={i} className={i > 0 ? "mt-2" : ""}>
-      {renderInlineBold(line)}
-    </p>
-  ));
 }
 
 export default function WorkspaceQuery({ workspaceId, accessToken, refreshKey }: WorkspaceQueryProps) {

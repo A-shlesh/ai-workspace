@@ -80,6 +80,16 @@ public class ConversationService {
         return conversation;
     }
 
+    @Transactional
+    public void deleteConversation(UUID conversationId, User currentUser) {
+        Conversation conversation = getConversationById(conversationId);
+        workspaceService.requireRole(conversation.getWorkspace().getId(), currentUser.getId(),
+                WorkspaceRole.OWNER, WorkspaceRole.EDITOR);
+
+        messageRepository.deleteByConversation_Id(conversationId);
+        conversationRepository.delete(conversation);
+    }
+
     public List<Message> listMessages(UUID conversationId) {
         return messageRepository.findByConversation_IdOrderByCreatedAtAsc(conversationId);
     }

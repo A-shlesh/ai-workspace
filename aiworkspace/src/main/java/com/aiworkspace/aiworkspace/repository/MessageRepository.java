@@ -12,6 +12,8 @@ public interface MessageRepository extends JpaRepository<Message, UUID> {
 
     List<Message> findByConversation_IdOrderByCreatedAtAsc(UUID conversationId);
 
+    void deleteByConversation_Id(UUID conversationId);
+
     @Query(value = """
             SELECT m.id AS messageId,
                    m.conversation_id AS conversationId,

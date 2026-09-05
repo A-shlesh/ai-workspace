@@ -77,6 +77,9 @@ public class FileService {
 
         FileMetadata saved = fileRepository.save(fileMetadata);
 
+        log.info("File uploaded: workspaceId={}, fileId={}, filename={}, sizeBytes={}",
+                workspaceId, saved.getId(), saved.getOriginalFilename(), saved.getSizeBytes());
+
         fileIngestionService.triggerIngestion(saved);
 
         return saved;
@@ -135,23 +138,17 @@ public class FileService {
 
         try {
             fileRepository.delete(file);
+            log.info("File deleted: workspaceId={}, fileId={}", workspaceId, fileId);
         } catch (Exception e) {
             log.error("MinIO object removed but DB row delete failed for fileId={}: {}", fileId, e.getMessage());
             throw new RuntimeException("File deletion partially failed — contact support");
         }
     }
 
-    // --- Part 28: internal endpoints for ai-service edit_document tool ---
-
-    // Used by GET /internal/files/{fileId}. Returns null (not throws) on mismatch/missing,
-    // so the controller can return a clean 404 without leaking cross-tenant existence.
     public FileMetadata getFileForInternalUse(UUID fileId, UUID workspaceId) {
         return fileRepository.findByIdAndWorkspace_Id(fileId, workspaceId).orElse(null);
     }
 
-    // Used by POST /internal/files. Reuses the same triggerIngestion path as uploadFile —
-    // no parallel ingestion trigger. uploadedBy is copied from the parent (no acting user
-    // exists in the agent context).
     public FileMetadata createFileVersion(UUID workspaceId, UUID parentFileId, String storageKey,
                                           String originalFilename, String contentType, Long sizeBytes) {
 
@@ -161,6 +158,7 @@ public class FileService {
         Workspace workspace = workspaceService.getWorkspaceById(workspaceId);
 
         FileMetadata version = new FileMetadata();
+        version.setRootFileId(parent.getRootFileId());
         version.setWorkspace(workspace);
         version.setUploadedBy(parent.getUploadedBy());
         version.setOriginalFilename(originalFilename);
@@ -170,6 +168,8 @@ public class FileService {
         version.setParentFileId(parentFileId);
 
         FileMetadata saved = fileRepository.save(version);
+        saved.setRootFileId(saved.getId());
+        saved = fileRepository.save(saved);
         fileIngestionService.triggerIngestion(saved);
         return saved;
     }

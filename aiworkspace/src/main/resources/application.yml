@@ -27,10 +27,17 @@ management:
   endpoint:
     health:
       show-details: always
+  health:
+    db:
+      enabled: true
+    redis:
+      enabled: true
 
 logging:
   level:
     org.flywaydb: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] [reqId=%X{requestId:-none}] %logger{36} - %msg%n"
 
 jwt:
   secret: ${JWT_SECRET:4Mqy+gj3sKg3Lj6VmKFu/N3MfvjtF1IjSbKXlusflE4=}

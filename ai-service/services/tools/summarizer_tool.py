@@ -1,3 +1,4 @@
+import logging
 from typing import Any, Dict, List
 
 from google import genai
@@ -5,6 +6,8 @@ from qdrant_client import QdrantClient
 from qdrant_client.models import Filter, FieldCondition, MatchValue
 
 from config import settings
+
+logger = logging.getLogger(__name__)
 
 MAX_CONTEXT_CHARS = 12000  # rough token-budget guard before hitting Gemini
 SCROLL_BATCH_SIZE = 100
@@ -46,6 +49,7 @@ def summarize_workspace(question: str, workspace_id: str) -> Dict[str, Any]:
     Empty summary + empty sources means nothing to summarize (wrong/empty workspace)."""
     chunks = _fetch_all_chunks(workspace_id)
     if not chunks:
+        logger.info("Workspace summarize: no chunks found, workspace_id=%s", workspace_id)
         return {"summary": "", "sources": []}
 
     chunks.sort(key=lambda c: (c["file_id"], c["chunk_index"]))
@@ -78,13 +82,16 @@ def summarize_workspace(question: str, workspace_id: str) -> Dict[str, Any]:
         )
         summary = resp.text
     except Exception as e:
+        logger.error("Workspace summarize Gemini call failed: workspace_id=%s, error=%s", workspace_id, e)
         raise RuntimeError(f"Gemini summarization failed: {e}") from e
+
+    logger.info("Workspace summarize completed: workspace_id=%s, files=%d", workspace_id, len(seen_file_ids))
 
     sources = [
         {
             "file_id": fid,
             "chunk_index": representative_chunks[fid]["chunk_index"],
-            "text": representative_chunks[fid]["text"][:200],  # excerpt, not full chunk
+            "text": representative_chunks[fid]["text"][:200],  
         }
         for fid in seen_file_ids
     ]
@@ -99,7 +106,7 @@ def summarize_conversation(messages: List[Dict[str, str]]) -> Dict[str, str]:
     selected: List[Dict[str, str]] = []
     used_chars = 0
     for m in reversed(messages):
-        piece_len = len(m["content"]) + 20  # rough allowance for role label + formatting
+        piece_len = len(m["content"]) + 20  
         if used_chars + piece_len > MAX_CONTEXT_CHARS:
             break
         selected.append(m)
@@ -119,6 +126,8 @@ def summarize_conversation(messages: List[Dict[str, str]]) -> Dict[str, str]:
             model="gemini-3.6-flash",
             contents=prompt,
         )
+        logger.info("Conversation summarize completed: message_count=%d, selected=%d", len(messages), len(selected))
         return {"summary": resp.text}
     except Exception as e:
+        logger.error("Conversation summarize Gemini call failed: error=%s", e)
         raise RuntimeError(f"Gemini conversation summarization failed: {e}") from e

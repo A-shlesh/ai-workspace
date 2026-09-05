@@ -37,11 +37,13 @@ public class FileMetadata {
     @Column(name = "size_bytes", nullable = false)
     private Long sizeBytes;
 
+    @Column(name = "root_file_id", nullable = false)
+    private UUID rootFileId;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "index_status", nullable = false)
     private IndexStatus indexStatus = IndexStatus.PENDING;
 
-    // Part 28: set when this row is an edited version of another file; null for originals.
     @Column(name = "parent_file_id")
     private UUID parentFileId;
 

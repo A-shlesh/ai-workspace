@@ -6,6 +6,8 @@ import com.aiworkspace.aiworkspace.dto.IngestRequest;
 import com.aiworkspace.aiworkspace.dto.SummarizeConversationRequest;
 import com.aiworkspace.aiworkspace.dto.SummarizeConversationResponse;
 import com.aiworkspace.aiworkspace.exception.AiServiceException;
+import com.aiworkspace.aiworkspace.security.RequestIdFilter;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
@@ -28,6 +30,13 @@ public class AiServiceClient {
         this.restClient = RestClient.builder()
                 .baseUrl(baseUrl)
                 .requestFactory(new JdkClientHttpRequestFactory(jdkClient))
+                .requestInterceptor((request, body, execution) -> {
+                    String requestId = MDC.get(RequestIdFilter.MDC_KEY);
+                    if (requestId != null) {
+                        request.getHeaders().add(RequestIdFilter.REQUEST_ID_HEADER, requestId);
+                    }
+                    return execution.execute(request, body);
+                })
                 .build();
     }
 

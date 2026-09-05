@@ -36,6 +36,7 @@ class QueryResponse(BaseModel):
 
 @router.post("/internal/query", response_model=QueryResponse)
 def query(req: QueryRequest):
+    logger.info("Query received: workspace_id=%s, question_len=%d", req.workspace_id, len(req.question))
     try:
         result = rag_graph.invoke({
             "question": req.question,
@@ -52,6 +53,9 @@ def query(req: QueryRequest):
         logger.error("RAG pipeline unexpected error: %s", e)
         raise HTTPException(status_code=503, detail="AI service temporarily unavailable")
 
+    logger.info("Query answered: workspace_id=%s, response_type=%s, source_count=%d",
+                req.workspace_id, result.get("response_type", "direct"), len(result["sources"]))
+
     return QueryResponse(
         answer=result["answer"],
         sources=result["sources"],
@@ -64,6 +68,7 @@ def _sse(payload: dict) -> str:
 
 
 async def _stream_events(req: QueryRequest):
+    logger.info("Stream query received: workspace_id=%s, question_len=%d", req.workspace_id, len(req.question))
     state = {
         "question": req.question,
         "workspace_id": req.workspace_id,
@@ -75,6 +80,7 @@ async def _stream_events(req: QueryRequest):
     try:
         state = agent_node(state)
         route = route_after_agent(state)
+        logger.info("Agent routed request: workspace_id=%s, route=%s", req.workspace_id, route)
 
         if route == "retrieve":
             state = retrieve_node(state)
@@ -142,6 +148,9 @@ async def _stream_events(req: QueryRequest):
         else:
             prompt = req.question
 
+        logger.info("Gemini generation started: workspace_id=%s, response_type=%s, context_chunks=%d",
+                    req.workspace_id, response_type, len(chunks))
+
         full_answer = ""
         stream = await stream_client.aio.models.generate_content_stream(
             model="gemini-3.6-flash", contents=prompt
@@ -150,6 +159,8 @@ async def _stream_events(req: QueryRequest):
             if chunk.text:
                 full_answer += chunk.text
                 yield _sse({"type": "token", "content": chunk.text})
+
+        logger.info("Gemini generation completed: workspace_id=%s, answer_len=%d", req.workspace_id, len(full_answer))
 
         yield _sse({"type": "done", "response_type": response_type, "answer": full_answer,
                     "sources": chunks, "edit_metadata": None})

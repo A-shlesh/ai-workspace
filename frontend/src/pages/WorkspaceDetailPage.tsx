@@ -6,6 +6,9 @@ import type { Workspace } from "../api/workspace";
 import FileUpload from "../components/FileUpload";
 import FileList from "../components/FileList";
 import WorkspaceQuery from "../components/WorkspaceQuery";
+import ConversationSidebar from "../components/ConversationSidebar";
+import ConversationSearchBar from "../components/ConversationSearchBar";
+import ConversationHistoryPanel from "../components/ConversationHistoryPanel";
 
 export default function WorkspaceDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -26,6 +29,8 @@ export default function WorkspaceDetailPage() {
   const [deleteError, setDeleteError] = useState<string | null>(null);
 
   const [fileRefreshKey, setFileRefreshKey] = useState(0);
+  const [conversationRefreshKey, setConversationRefreshKey] = useState(0);
+  const [selectedConversationId, setSelectedConversationId] = useState<string | null>(null);
 
   const fetchWorkspace = async () => {
     if (!accessToken || !id) return;
@@ -73,6 +78,10 @@ export default function WorkspaceDetailPage() {
       setDeleteError(err instanceof Error ? err.message : "Failed to delete workspace");
       setIsDeleting(false);
     }
+  };
+
+  const handleSelectConversation = (convId: string) => {
+    setSelectedConversationId((prev) => (prev === convId ? null : convId));
   };
 
   if (isLoading) return <div className="max-w-2xl mx-auto p-6">Loading workspace...</div>;
@@ -188,6 +197,27 @@ export default function WorkspaceDetailPage() {
         </div>
 
         <WorkspaceQuery workspaceId={id!} accessToken={accessToken!} refreshKey={fileRefreshKey} />
+
+        <div className="mt-6 border-t border-neutral-800 pt-6">
+          <h2 className="text-lg font-semibold mb-2">Conversation history</h2>
+          <ConversationSearchBar
+            workspaceId={id!}
+            accessToken={accessToken!}
+            onSelectResult={handleSelectConversation}
+          />
+          <div className="mt-4">
+            <ConversationSidebar
+              workspaceId={id!}
+              accessToken={accessToken!}
+              selectedConversationId={selectedConversationId}
+              onSelect={handleSelectConversation}
+              refreshKey={conversationRefreshKey}
+            />
+          </div>
+          {selectedConversationId && (
+            <ConversationHistoryPanel conversationId={selectedConversationId} accessToken={accessToken!} />
+          )}
+        </div>
       </div>
     </div>
   );

@@ -15,9 +15,11 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
 
     private final JwtAuthFilter jwtAuthFilter;
+    private final RequestIdFilter requestIdFilter;
 
-    public SecurityConfig(JwtAuthFilter jwtAuthFilter) {
+    public SecurityConfig(JwtAuthFilter jwtAuthFilter, RequestIdFilter requestIdFilter) {
         this.jwtAuthFilter = jwtAuthFilter;
+        this.requestIdFilter = requestIdFilter;
     }
 
     @Bean
@@ -28,9 +30,6 @@ public class SecurityConfig {
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        // /internal/** is service-to-service (ai-service -> backend, Part 28).
-                        // TODO(hardening): trusted only by docker-network isolation right now,
-                        // same trust boundary /internal/ingest relies on from the other direction.
                         .requestMatchers("/actuator/health", "/actuator/threaddump", "/auth/register", "/auth/login", "/auth/refresh", "/auth/logout","/api/test/**", "/internal/**").permitAll()
                         .anyRequest().authenticated()
                 )
@@ -39,7 +38,8 @@ public class SecurityConfig {
                                 response.sendError(401, "Unauthorized")
                         )
                 )
-                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+                .addFilterBefore(requestIdFilter, UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(jwtAuthFilter, RequestIdFilter.class);
 
         return http.build();
     }
