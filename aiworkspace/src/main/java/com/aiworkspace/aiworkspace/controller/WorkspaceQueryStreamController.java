@@ -1,8 +1,8 @@
 package com.aiworkspace.aiworkspace.controller;
 
-import com.aiworkspace.aiworkspace.dto.AiQueryRequest;
-import com.aiworkspace.aiworkspace.dto.MessageSource;
-import com.aiworkspace.aiworkspace.dto.WorkspaceQueryRequest;
+import com.aiworkspace.aiworkspace.dto.ai.AiQueryRequest;
+import com.aiworkspace.aiworkspace.dto.ai.MessageSource;
+import com.aiworkspace.aiworkspace.dto.workspace.WorkspaceQueryRequest;
 import com.aiworkspace.aiworkspace.entity.Conversation;
 import com.aiworkspace.aiworkspace.entity.User;
 import com.aiworkspace.aiworkspace.entity.WorkspaceRole;

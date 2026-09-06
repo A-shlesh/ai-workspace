@@ -1,4 +1,4 @@
-package com.aiworkspace.aiworkspace.dto;
+package com.aiworkspace.aiworkspace.dto.workspace;
 
 import com.aiworkspace.aiworkspace.entity.WorkspaceRole;
 import jakarta.validation.constraints.NotNull;

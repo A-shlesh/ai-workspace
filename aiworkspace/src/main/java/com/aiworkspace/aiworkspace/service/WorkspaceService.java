@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.UUID;
 import com.aiworkspace.aiworkspace.exception.ForbiddenException;
 import com.aiworkspace.aiworkspace.exception.WorkspaceNotFoundException;
+import com.aiworkspace.aiworkspace.exception.WorkspaceMemberNotFoundException;
 import java.util.Arrays;
 import com.aiworkspace.aiworkspace.entity.User;
 import com.aiworkspace.aiworkspace.entity.Workspace;
@@ -117,9 +118,9 @@ public class WorkspaceService {
     @Transactional
     public WorkspaceMember addMember(UUID workspaceId, UUID requesterId, UUID targetUserId, WorkspaceRole role) {
 
-        requireRole(workspaceId, requesterId, WorkspaceRole.OWNER);
-
         Workspace workspace = getWorkspaceById(workspaceId);
+
+        requireRole(workspaceId, requesterId, WorkspaceRole.OWNER);
 
         User targetUser = userRepository.findById(targetUserId)
                 .orElseThrow(() -> new UserNotFoundException("User not found"));
@@ -140,6 +141,29 @@ public class WorkspaceService {
         evictWorkspacesCache(targetUserId);
 
         return member;
+    }
+
+    public List<WorkspaceMember> getMembers(UUID workspaceId) {
+        getWorkspaceById(workspaceId);
+        return workspaceMemberRepository.findByWorkspaceId(workspaceId);
+    }
+
+    @Transactional
+    public void removeMember(UUID workspaceId, UUID requesterId, UUID targetUserId) {
+        getWorkspaceById(workspaceId);
+
+        requireRole(workspaceId, requesterId, WorkspaceRole.OWNER);
+
+        WorkspaceMember target = workspaceMemberRepository
+                .findByWorkspaceIdAndUserId(workspaceId, targetUserId)
+                .orElseThrow(() -> new WorkspaceMemberNotFoundException("User is not a member of this workspace"));
+
+        if (target.getRole() == WorkspaceRole.OWNER) {
+            throw new ForbiddenException("The workspace owner cannot be removed");
+        }
+
+        workspaceMemberRepository.delete(target);
+        evictWorkspacesCache(targetUserId);
     }
 
 }

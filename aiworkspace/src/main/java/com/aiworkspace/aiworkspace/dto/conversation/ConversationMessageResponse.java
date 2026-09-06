@@ -1,4 +1,6 @@
-package com.aiworkspace.aiworkspace.dto;
+package com.aiworkspace.aiworkspace.dto.conversation;
+
+import com.aiworkspace.aiworkspace.dto.ai.MessageSource;
 
 import java.time.LocalDateTime;
 import java.util.List;

@@ -1,4 +1,4 @@
-package com.aiworkspace.aiworkspace.dto;
+package com.aiworkspace.aiworkspace.dto.workspace;
 
 import jakarta.validation.constraints.NotBlank;
 

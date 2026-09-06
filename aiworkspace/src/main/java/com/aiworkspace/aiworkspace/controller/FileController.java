@@ -1,6 +1,6 @@
 package com.aiworkspace.aiworkspace.controller;
 
-import com.aiworkspace.aiworkspace.dto.FileUploadResponse;
+import com.aiworkspace.aiworkspace.dto.file.FileUploadResponse;
 import com.aiworkspace.aiworkspace.entity.FileMetadata;
 import com.aiworkspace.aiworkspace.entity.User;
 import com.aiworkspace.aiworkspace.service.CurrentUserService;

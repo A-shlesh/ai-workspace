@@ -1,8 +1,8 @@
 package com.aiworkspace.aiworkspace.controller;
 
-import com.aiworkspace.aiworkspace.dto.CreateFileVersionRequest;
-import com.aiworkspace.aiworkspace.dto.CreateFileVersionResponse;
-import com.aiworkspace.aiworkspace.dto.InternalFileResponse;
+import com.aiworkspace.aiworkspace.dto.file.CreateFileVersionRequest;
+import com.aiworkspace.aiworkspace.dto.file.CreateFileVersionResponse;
+import com.aiworkspace.aiworkspace.dto.file.InternalFileResponse;
 import com.aiworkspace.aiworkspace.entity.FileMetadata;
 import com.aiworkspace.aiworkspace.service.FileService;
 import org.springframework.http.ResponseEntity;

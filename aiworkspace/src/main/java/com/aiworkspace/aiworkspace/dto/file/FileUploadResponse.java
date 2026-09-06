@@ -1,4 +1,4 @@
-package com.aiworkspace.aiworkspace.dto;
+package com.aiworkspace.aiworkspace.dto.file;
 
 import com.aiworkspace.aiworkspace.entity.IndexStatus;
 import java.time.LocalDateTime;

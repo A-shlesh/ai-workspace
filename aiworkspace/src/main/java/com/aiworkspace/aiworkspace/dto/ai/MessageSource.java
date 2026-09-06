@@ -1,4 +1,4 @@
-package com.aiworkspace.aiworkspace.dto;
+package com.aiworkspace.aiworkspace.dto.ai;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 

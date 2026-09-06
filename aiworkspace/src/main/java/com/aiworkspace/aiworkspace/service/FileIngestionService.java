@@ -1,6 +1,6 @@
 package com.aiworkspace.aiworkspace.service;
 
-import com.aiworkspace.aiworkspace.dto.IngestRequest;
+import com.aiworkspace.aiworkspace.dto.file.IngestRequest;
 import com.aiworkspace.aiworkspace.entity.FileMetadata;
 import com.aiworkspace.aiworkspace.entity.IndexStatus;
 import com.aiworkspace.aiworkspace.repository.FileRepository;

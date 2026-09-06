@@ -1,6 +1,6 @@
 package com.aiworkspace.aiworkspace.entity;
 
-import com.aiworkspace.aiworkspace.dto.MessageSource;
+import com.aiworkspace.aiworkspace.dto.ai.MessageSource;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;

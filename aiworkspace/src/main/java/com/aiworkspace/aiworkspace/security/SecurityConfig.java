@@ -16,10 +16,12 @@ public class SecurityConfig {
 
     private final JwtAuthFilter jwtAuthFilter;
     private final RequestIdFilter requestIdFilter;
+    private final RateLimitFilter rateLimitFilter;
 
-    public SecurityConfig(JwtAuthFilter jwtAuthFilter, RequestIdFilter requestIdFilter) {
+    public SecurityConfig(JwtAuthFilter jwtAuthFilter, RequestIdFilter requestIdFilter, RateLimitFilter rateLimitFilter) {
         this.jwtAuthFilter = jwtAuthFilter;
         this.requestIdFilter = requestIdFilter;
+        this.rateLimitFilter = rateLimitFilter;
     }
 
     @Bean
@@ -39,7 +41,8 @@ public class SecurityConfig {
                         )
                 )
                 .addFilterBefore(requestIdFilter, UsernamePasswordAuthenticationFilter.class)
-                .addFilterBefore(jwtAuthFilter, RequestIdFilter.class);
+                .addFilterBefore(jwtAuthFilter, RequestIdFilter.class)
+                .addFilterAfter(rateLimitFilter, JwtAuthFilter.class);
 
         return http.build();
     }

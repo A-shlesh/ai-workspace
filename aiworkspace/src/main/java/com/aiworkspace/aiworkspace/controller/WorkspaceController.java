@@ -1,7 +1,8 @@
 package com.aiworkspace.aiworkspace.controller;
 
-import com.aiworkspace.aiworkspace.dto.WorkspaceRequest;
-import com.aiworkspace.aiworkspace.dto.WorkspaceResponse;
+import com.aiworkspace.aiworkspace.dto.workspace.WorkspaceRequest;
+import com.aiworkspace.aiworkspace.dto.workspace.WorkspaceResponse;
+import com.aiworkspace.aiworkspace.dto.workspace.WorkspaceMemberResponse;
 import com.aiworkspace.aiworkspace.entity.User;
 import com.aiworkspace.aiworkspace.entity.Workspace;
 import com.aiworkspace.aiworkspace.entity.WorkspaceMember;
@@ -11,7 +12,7 @@ import com.aiworkspace.aiworkspace.service.WorkspaceService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import com.aiworkspace.aiworkspace.dto.AddMemberRequest;
+import com.aiworkspace.aiworkspace.dto.workspace.AddMemberRequest;
 import org.springframework.http.HttpStatus;
 
 import java.util.List;
@@ -45,6 +46,28 @@ public class WorkspaceController {
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
+    @GetMapping("/{id}/members")
+    public ResponseEntity<List<WorkspaceMemberResponse>> listMembers(@PathVariable UUID id) {
+        User user = currentUserService.getCurrentUser();
+        workspaceService.getWorkspaceById(id);
+        workspaceService.requireRole(id, user.getId(),
+                WorkspaceRole.OWNER, WorkspaceRole.EDITOR, WorkspaceRole.VIEWER);
+
+        List<WorkspaceMember> members = workspaceService.getMembers(id);
+        List<WorkspaceMemberResponse> response = members.stream()
+                .map(m -> new WorkspaceMemberResponse(m.getUser().getId(), m.getRole().name(), m.getCreatedAt()))
+                .toList();
+
+        return ResponseEntity.ok(response);
+    }
+
+    @DeleteMapping("/{id}/members/{userId}")
+    public ResponseEntity<Void> removeMember(@PathVariable UUID id, @PathVariable UUID userId) {
+        User user = currentUserService.getCurrentUser();
+        workspaceService.removeMember(id, user.getId(), userId);
+        return ResponseEntity.noContent().build();
+    }
+
     @GetMapping
     public ResponseEntity<List<WorkspaceResponse>> listMine() {
         User user = currentUserService.getCurrentUser();
@@ -72,6 +95,7 @@ public class WorkspaceController {
     public ResponseEntity<WorkspaceResponse> rename(@PathVariable UUID id,
                                                     @Valid @RequestBody WorkspaceRequest request) {
         User user = currentUserService.getCurrentUser();
+        workspaceService.getWorkspaceById(id);
         workspaceService.requireRole(id, user.getId(), WorkspaceRole.OWNER);
 
         Workspace workspace = workspaceService.renameWorkspace(id, request.name());
@@ -82,6 +106,7 @@ public class WorkspaceController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable UUID id) {
         User user = currentUserService.getCurrentUser();
+        workspaceService.getWorkspaceById(id);
         workspaceService.requireRole(id, user.getId(), WorkspaceRole.OWNER);
 
         workspaceService.deleteWorkspace(id);

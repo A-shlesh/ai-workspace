@@ -1,9 +1,9 @@
 package com.aiworkspace.aiworkspace.controller;
 
-import com.aiworkspace.aiworkspace.dto.ConversationMessageDto;
-import com.aiworkspace.aiworkspace.dto.ConversationMessageResponse;
-import com.aiworkspace.aiworkspace.dto.SummarizeConversationRequest;
-import com.aiworkspace.aiworkspace.dto.SummarizeConversationResponse;
+import com.aiworkspace.aiworkspace.dto.conversation.ConversationMessageDto;
+import com.aiworkspace.aiworkspace.dto.conversation.ConversationMessageResponse;
+import com.aiworkspace.aiworkspace.dto.conversation.SummarizeConversationRequest;
+import com.aiworkspace.aiworkspace.dto.conversation.SummarizeConversationResponse;
 import com.aiworkspace.aiworkspace.entity.Conversation;
 import com.aiworkspace.aiworkspace.entity.Message;
 import com.aiworkspace.aiworkspace.entity.User;

@@ -1,10 +1,10 @@
 package com.aiworkspace.aiworkspace.controller;
 
-import com.aiworkspace.aiworkspace.dto.AiQueryRequest;
-import com.aiworkspace.aiworkspace.dto.AiQueryResponse;
-import com.aiworkspace.aiworkspace.dto.ConversationSearchResult;
-import com.aiworkspace.aiworkspace.dto.MessageSource;
-import com.aiworkspace.aiworkspace.dto.WorkspaceQueryRequest;
+import com.aiworkspace.aiworkspace.dto.ai.AiQueryRequest;
+import com.aiworkspace.aiworkspace.dto.ai.AiQueryResponse;
+import com.aiworkspace.aiworkspace.dto.conversation.ConversationSearchResult;
+import com.aiworkspace.aiworkspace.dto.ai.MessageSource;
+import com.aiworkspace.aiworkspace.dto.workspace.WorkspaceQueryRequest;
 import com.aiworkspace.aiworkspace.entity.Conversation;
 import com.aiworkspace.aiworkspace.entity.User;
 import com.aiworkspace.aiworkspace.entity.WorkspaceRole;
@@ -12,10 +12,11 @@ import com.aiworkspace.aiworkspace.service.AiServiceClient;
 import com.aiworkspace.aiworkspace.service.ConversationService;
 import com.aiworkspace.aiworkspace.service.CurrentUserService;
 import com.aiworkspace.aiworkspace.service.WorkspaceService;
+import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.*;
-import com.aiworkspace.aiworkspace.dto.ConversationSummary;
+import com.aiworkspace.aiworkspace.dto.conversation.ConversationSummary;
 
 import java.util.List;
 import java.util.UUID;
@@ -43,7 +44,7 @@ public class WorkspaceQueryController {
 
     @PostMapping("/query")
     public AiQueryResponse query(@PathVariable UUID workspaceId,
-                                 @RequestBody WorkspaceQueryRequest request) {
+                                 @Valid @RequestBody WorkspaceQueryRequest request) {
 
         workspaceService.getWorkspaceById(workspaceId);
 

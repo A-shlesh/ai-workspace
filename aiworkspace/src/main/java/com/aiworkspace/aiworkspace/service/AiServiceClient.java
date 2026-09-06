@@ -1,10 +1,10 @@
 package com.aiworkspace.aiworkspace.service;
 
-import com.aiworkspace.aiworkspace.dto.AiQueryRequest;
-import com.aiworkspace.aiworkspace.dto.AiQueryResponse;
-import com.aiworkspace.aiworkspace.dto.IngestRequest;
-import com.aiworkspace.aiworkspace.dto.SummarizeConversationRequest;
-import com.aiworkspace.aiworkspace.dto.SummarizeConversationResponse;
+import com.aiworkspace.aiworkspace.dto.ai.AiQueryRequest;
+import com.aiworkspace.aiworkspace.dto.ai.AiQueryResponse;
+import com.aiworkspace.aiworkspace.dto.file.IngestRequest;
+import com.aiworkspace.aiworkspace.dto.conversation.SummarizeConversationRequest;
+import com.aiworkspace.aiworkspace.dto.conversation.SummarizeConversationResponse;
 import com.aiworkspace.aiworkspace.exception.AiServiceException;
 import com.aiworkspace.aiworkspace.security.RequestIdFilter;
 import org.slf4j.MDC;

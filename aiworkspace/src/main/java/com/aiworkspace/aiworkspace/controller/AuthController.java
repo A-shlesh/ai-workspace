@@ -1,6 +1,6 @@
 package com.aiworkspace.aiworkspace.controller;
 
-import com.aiworkspace.aiworkspace.dto.*;
+import com.aiworkspace.aiworkspace.dto.auth.*;
 import com.aiworkspace.aiworkspace.entity.RefreshToken;
 import com.aiworkspace.aiworkspace.entity.User;
 import com.aiworkspace.aiworkspace.exception.EmailAlreadyExistsException;
@@ -76,7 +76,7 @@ public class AuthController {
     }
 
     @PostMapping("/refresh")
-    public ResponseEntity<AccessTokenResponse> refresh(@RequestBody RefreshRequest request) {
+    public ResponseEntity<AccessTokenResponse> refresh(@Valid @RequestBody RefreshRequest request) {
         RefreshToken refreshToken = refreshTokenService.findByToken(request.refreshToken());
         refreshTokenService.verifyExpiration(refreshToken);
         User user = userRepository.findById(refreshToken.getUserId())
@@ -86,7 +86,7 @@ public class AuthController {
     }
 
     @PostMapping("/logout")
-    public ResponseEntity<Void> logout(@RequestBody RefreshRequest request) {
+    public ResponseEntity<Void> logout(@Valid @RequestBody RefreshRequest request) {
         refreshTokenService.revokeToken(request.refreshToken());
         return ResponseEntity.noContent().build();
     }

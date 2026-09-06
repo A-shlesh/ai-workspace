@@ -51,6 +51,13 @@ public class FileService {
         workspaceService.requireRole(workspaceId, currentUser.getId(),
                 WorkspaceRole.OWNER, WorkspaceRole.EDITOR);
 
+        if (multipartFile.isEmpty()) {
+            throw new IllegalArgumentException("Uploaded file is empty");
+        }
+        if (multipartFile.getOriginalFilename() == null || multipartFile.getOriginalFilename().isBlank()) {
+            throw new IllegalArgumentException("File name is required");
+        }
+
         String storageKey = workspaceId + "/" + UUID.randomUUID() + "-" + multipartFile.getOriginalFilename();
 
         try {
@@ -87,6 +94,8 @@ public class FileService {
 
     public List<FileMetadata> listFiles(UUID workspaceId, User currentUser) {
 
+        workspaceService.getWorkspaceById(workspaceId);
+
         workspaceService.requireRole(workspaceId, currentUser.getId(),
                 WorkspaceRole.OWNER, WorkspaceRole.EDITOR, WorkspaceRole.VIEWER);
 
@@ -94,6 +103,8 @@ public class FileService {
     }
 
     public String getDownloadUrl(UUID workspaceId, UUID fileId, User currentUser) {
+
+        workspaceService.getWorkspaceById(workspaceId);
 
         workspaceService.requireRole(workspaceId, currentUser.getId(),
                 WorkspaceRole.OWNER, WorkspaceRole.EDITOR, WorkspaceRole.VIEWER);
@@ -117,6 +128,8 @@ public class FileService {
     }
 
     public void deleteFile(UUID workspaceId, UUID fileId, User currentUser) {
+
+        workspaceService.getWorkspaceById(workspaceId);
 
         workspaceService.requireRole(workspaceId, currentUser.getId(),
                 WorkspaceRole.OWNER, WorkspaceRole.EDITOR);

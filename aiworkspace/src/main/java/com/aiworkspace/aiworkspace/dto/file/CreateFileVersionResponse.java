@@ -1,4 +1,4 @@
-package com.aiworkspace.aiworkspace.dto;
+package com.aiworkspace.aiworkspace.dto.file;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.UUID;

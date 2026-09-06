@@ -1,7 +1,7 @@
 package com.aiworkspace.aiworkspace.service;
 
-import com.aiworkspace.aiworkspace.dto.ConversationSearchResult;
-import com.aiworkspace.aiworkspace.dto.MessageSource;
+import com.aiworkspace.aiworkspace.dto.conversation.ConversationSearchResult;
+import com.aiworkspace.aiworkspace.dto.ai.MessageSource;
 import com.aiworkspace.aiworkspace.entity.Conversation;
 import com.aiworkspace.aiworkspace.entity.Message;
 import com.aiworkspace.aiworkspace.entity.User;
