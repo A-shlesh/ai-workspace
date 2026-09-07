@@ -5,60 +5,20 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4d507ac6-a886-4f3c-8dec-6485a63868df" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/config/RateLimitProperties.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/auth/RefreshRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/workspace/WorkspaceMemberResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/workspace/WorkspaceQueryRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/exception/WorkspaceMemberNotFoundException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/security/RateLimitFilter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.env" beforeDir="false" afterPath="$PROJECT_DIR$/.env" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.github/workflows/ci.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/ci.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/Dockerfile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/nginx.conf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/k8s/00-namespace.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/k8s/01-configmap.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/k8s/03-postgres.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/k8s/04-redis.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/k8s/05-minio.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/k8s/06-qdrant.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/k8s/07-backend.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/k8s/08-ai-service.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/k8s/09-frontend.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/k8s/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/README.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/controller/AuthController.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/controller/AuthController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/controller/ConversationController.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/controller/ConversationController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/controller/FileController.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/controller/FileController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/controller/InternalFileController.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/controller/InternalFileController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/controller/WorkspaceController.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/controller/WorkspaceController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/controller/WorkspaceQueryController.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/controller/WorkspaceQueryController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/controller/WorkspaceQueryStreamController.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/controller/WorkspaceQueryStreamController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/AccessTokenResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/auth/AccessTokenResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/AddMemberRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/workspace/AddMemberRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/AiQueryRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/ai/AiQueryRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/AiQueryResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/ai/AiQueryResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/ConversationMessageDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/conversation/ConversationMessageDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/ConversationMessageResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/conversation/ConversationMessageResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/ConversationSearchResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/conversation/ConversationSearchResult.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/ConversationSummary.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/conversation/ConversationSummary.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/ConversationSummaryResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/conversation/ConversationSummaryResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/CreateFileVersionRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/file/CreateFileVersionRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/CreateFileVersionResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/file/CreateFileVersionResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/FileUploadResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/file/FileUploadResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/IngestRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/file/IngestRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/InternalFileResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/file/InternalFileResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/LoginRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/auth/LoginRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/LoginResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/auth/LoginResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/MessageResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/ai/MessageResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/MessageSource.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/ai/MessageSource.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/RefreshRequest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/RegisterRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/auth/RegisterRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/RegisterResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/auth/RegisterResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/SummarizeConversationRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/conversation/SummarizeConversationRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/SummarizeConversationResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/conversation/SummarizeConversationResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/WorkspaceQueryRequest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/WorkspaceRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/workspace/WorkspaceRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/WorkspaceResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/dto/workspace/WorkspaceResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/entity/Message.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/entity/Message.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/exception/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/exception/GlobalExceptionHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/security/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/security/SecurityConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/service/AiServiceClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/service/AiServiceClient.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/service/ConversationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/service/ConversationService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/service/FileIngestionService.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/service/FileIngestionService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/service/FileService.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/service/FileService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/service/WorkspaceService.java" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/java/com/aiworkspace/aiworkspace/service/WorkspaceService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aiworkspace/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/aiworkspace/src/main/resources/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
